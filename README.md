@@ -5,7 +5,7 @@ A JSON editor plugin for DSH (DeepSeek Harness). It adds a left-sidebar entry wi
 ## Plugin Info
 
 - **Package**: `@oakzhong/dsh-json-editor`
-- **Version**: 1.0.0
+- **Version**: 1.0.2
 - **Entry**: left sidebar "JSON Editor"
 - **Type**: pure Client plugin (no-op Host half, no backend routes)
 
