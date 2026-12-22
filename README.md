@@ -1,71 +1,51 @@
-# JSON Editor (dsh-json-editor)
+# JSON 编辑器（dsh-json-editor）
 
-A JSON editor plugin for DSH (DeepSeek Harness). It adds a left-sidebar entry with a central panel for editing, formatting, and validating JSON, plus a collapsible tree view. Content is saved locally in the browser.
+在 DSH 侧边栏打开的 JSON 编辑器。编辑、格式化、校验、树形浏览——一边写一边就知道 JSON 对不对，内容自动保存在本机。
 
-## Plugin Info
+## 安装
 
-- **Package**: `@oakzhong/dsh-json-editor`
-- **Version**: 1.0.2
-- **Entry**: left sidebar "JSON Editor"
-- **Type**: pure Client plugin (no-op Host half, no backend routes)
+### 方式一：通过 dsh-market 搜索安装（推荐）
 
-## Tech Stack
+如果你已经安装并配置好 **dsh-market** 插件，这是最简单的方式：
 
-| Layer | Technology |
-|---|---|
-| Plugin framework | DSH Cordis scoped bundle (`cordis.patch.yml`, name `@oakzhong/dsh-json-editor`) |
-| Client half | `window.__ModuleLoader__.load({ id })` frontend module with a fully-qualified id |
-| UI | React without JSX (`React.createElement`), two views: Editor / Tree |
-| Styling | injected `<style>` (`data-plugin-css`), DSH theme tokens, light/dark aware |
-| i18n | `ctx.locale.register / bind`, Chinese and English (zh / en) |
-| Parsing | native `JSON.parse` / `JSON.stringify`, live validation via `useMemo` |
-| Storage | browser `localStorage` (key `dsh-json-editor.content.v1`), autosave on input |
-| Files | `File.text()` for import, Blob + `URL.createObjectURL` for export |
+1. 打开 DSH 的**插件**页面，进入 **dsh-market**（「发现」标签页）。
+2. 在搜索框输入插件名称 **JSON 编辑器**（或 `dsh-json-editor`）。
+3. 找到对应卡片，点**安装**，在确认框里核对来源后确认即可。
+4. 安装后从左侧栏打开「JSON 编辑器」就能用了。
 
-## Features
+> 如果「发现」里还没有插件索引，先添加索引源：打开**插件**页面 → **实验性插件** → 开启**自定义插件索引** → 「已安装」旁的**发现**标签 → **添加索引源**，填入：
+> ```
+> https://gougou1993.github.io/gougou1993-dsh-plugin-index-repo/index.json
+> ```
+> 索引源属于当前 profile；请从可信来源获取，安装前确认框会显示版本来源（npm 包与注册表）。
 
-### 1. Editing & Validation
-- Type JSON directly in the text area, with live status: valid / invalid / empty
-- Error messages come from `JSON.parse` to help locate problems
+### 方式二：命令行安装（CLI / 源码环境）
 
-### 2. Toolbar
-- **Format**: pretty-print with 2-space indentation
-- **Minify**: compact JSON into a single line
-- **Validate**: show whether the current JSON is valid
-- **Sample**: load a sample JSON document
-- **Clear**: clear the content (with confirmation)
-- **Copy**: copy the current text to the clipboard
-- **Import file**: read content from a local `.json` file
-- **Export**: download the current content as `data.json`
+如果你用命令行运行 DSH，可以把它作为组合包安装到某个 profile（内部由 pnpm 完成安装）：
 
-### 3. Tree View
-- Switch to the "Tree" tab to browse JSON as a collapsible tree
-- Color-coded by type: string / number / boolean / null / array / object
-- Arrays show their length, objects show their key count; deep nodes are folded by default
-
-### 4. Stats & Persistence
-- Footer shows character count and key count (recursive)
-- All edits are saved locally and survive refresh/restart
-
-## Directory Structure
-
-```
-dsh-json-editor/
-├── package.json          # manifest (scoped name), bundle config, client injection
-├── cordis.patch.yml      # loader insert row
-├── index.js              # Host half (no-op)
-├── client.js             # Client half: editor, tree view, toolbar, styles
-├── locale/
-│   ├── zh.json           # Chinese display metadata
-│   └── en.json           # English display metadata
-├── icon.svg              # plugin icon
-├── README.md             # this file (English)
-└── README.zh.md          # Chinese documentation
+```sh
+dsh plugin --profile desktop add @oakzhong/dsh-json-editor
 ```
 
-## Installation & Usage
+- 把 `desktop` 换成你的 profile 名。
+- 安装后用 `dsh --profile desktop` 启动即可；`dsh plugin --profile desktop remove @oakzhong/dsh-json-editor` 可卸载。
 
-1. Install the bundle via the plugin manager (`install_bundle` pointing to this directory)
-2. Click "JSON Editor" in the left sidebar
-3. Type JSON, use the toolbar to format/validate, or switch to the tree view
-4. Use import/export to exchange data with local files
+> 需要 Node.js 24.22.3+ 与 DSH 0.2.x。该包会声明 `dsh.bundle`，安装时自动加入 profile 的组合列表。
+
+## 它能帮你做什么
+
+- **边写边校验**：输入 JSON 时实时显示「合法 / 无效 / 空」，错误直接来自解析器，方便定位。
+- **格式化 / 压缩**：一键 2 空格美化，或压成一行。
+- **树形浏览**：切到树形视图，按类型着色的可折叠结构，数组显示长度、对象显示键数。
+- **文件交换**：从本地 `.json` 文件导入，或把当前内容导出为 `data.json`。
+- **复制 / 示例 / 清空**：一键复制内容、载入示例、清空（带确认）。
+- **统计与自动保存**：底部显示字符数和键数；内容自动存本机，刷新/重启不丢。
+
+## 快速开始
+
+1. 在 DSH 左侧栏打开「JSON 编辑器」。
+2. 在编辑区粘贴或输入 JSON，顶部即时显示是否合法。
+3. 点「格式化」美化排版，或切到「树形」标签浏览结构。
+4. 用「导入」「导出」和本地文件交换数据。
+
+> 所有内容自动保存在浏览器本地，不用手动保存。
